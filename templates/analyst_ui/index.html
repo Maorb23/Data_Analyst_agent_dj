@@ -1,0 +1,78 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bitext Analyst Console</title>
+    <link rel="stylesheet" href="{% static 'analyst_ui/styles.css' %}">
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">BA</div>
+          <div>
+            <h1>Bitext Analyst</h1>
+            <p>LLM-planned dataset intelligence</p>
+          </div>
+        </div>
+
+        <label>
+          Dataset path
+          <input id="data-path" value="{{ default_data_path }}" autocomplete="off">
+        </label>
+        <label>
+          Session ID
+          <input id="session-id" value="{{ default_session }}" autocomplete="off">
+        </label>
+        <label>
+          User ID
+          <input id="user-id" value="{{ default_user_id }}" autocomplete="off">
+        </label>
+
+        <button id="health-button" class="secondary">Check Dataset</button>
+        <div id="health-card" class="health-card">Ready to inspect the dataset.</div>
+
+        <div class="suggestions">
+          <button data-query="What categories exist in the dataset?">Categories</button>
+          <button data-query="Show me 2 examples from REFUND.">Refund examples</button>
+          <button data-query="Show me 2 more.">More examples</button>
+          <button data-query="What should I query next?">Recommend</button>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <h2>Analyst Workspace</h2>
+            <p>Ask questions, inspect tool calls, and verify grounded outputs.</p>
+          </div>
+          <div id="status-pill" class="status-pill">Idle</div>
+        </header>
+
+        <section id="chat-log" class="chat-log" aria-live="polite">
+          <article class="message assistant">
+            <div class="avatar">AI</div>
+            <div class="bubble">
+              <p>Ask me about categories, intents, counts, distributions, examples, or response summaries.</p>
+            </div>
+          </article>
+        </section>
+
+        <section class="composer">
+          <textarea id="query-input" rows="2" placeholder="Ask a dataset question..."></textarea>
+          <button id="send-button">Analyze</button>
+        </section>
+      </section>
+
+      <aside class="trace-panel">
+        <h2>Reasoning Trace</h2>
+        <p class="trace-hint">Router, LLM planning, graph nodes, tools, and observations appear here after each query.</p>
+        <div id="trace-list" class="trace-list"></div>
+      </aside>
+    </main>
+
+    <script src="{% static 'analyst_ui/app.js' %}"></script>
+  </body>
+</html>
